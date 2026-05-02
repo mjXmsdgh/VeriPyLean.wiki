@@ -1,0 +1,72 @@
+#+BEGIN_SRC python
+#+END_SRC
+
+
+* 複利計算（純粋な関数と算術演算）
+もっとも基本的な例です。べき乗や浮動小数点（将来的な有理数）の扱い、型ヒントの変換をテストできます。
+
+#+BEGIN_SRC python
+def compound_interest(principal: float, rate: float, time: int) -> float:
+    """元利合計を計算する"""
+    return principal * (1 + rate) ** time
+#+END_SRC
+
+
+* 段階的所得税の計算（条件分岐の網羅）
+複数の if-elif-else を含むロジックです。Leanの if ... then ... else ... への正確なネスト変換をテストします。
+
+#+BEGIN_SRC python
+def calculate_tax(income: int) -> int:
+    """簡易的な所得税計算"""
+    if income <= 2000:
+        return 0
+    elif income <= 5000:
+        return (income - 2000) * 0.1
+    else:
+        return 300 + (income - 5000) * 0.2
+#+END_SRC
+
+
+* ローン残高の推移（ループと累積代入）
+for 文と += や -= を使った逐次的な計算です。
+
+
+#+BEGIN_SRC python
+def loan_balance(principal: float, monthly_payment: float, rate: float, months: int) -> float:
+    """指定月数経過後のローン残高を計算する"""
+    balance = principal
+    monthly_rate = rate / 12
+    for i in range(months):
+        interest = balance * monthly_rate
+        balance = balance + interest - monthly_payment
+    return balance
+
+#+END_SRC
+
+
+* 安全性のチェックと検証（Assert文）
+金融計算において「利率がマイナスにならない」「期間が0以上」といった前提条件を検証する例です。
+
+
+#+BEGIN_SRC python
+def safe_division_rate(amount: float, divisor: float) -> float:
+    """ゼロ除算を防ぐガード付きの計算"""
+    assert divisor > 0
+    return amount / divisor
+
+#+END_SRC
+
+
+* 口座情報の管理（クラスと構造体）
+データ構造の定義と、それに対するメソッドの変換です。
+
+#+BEGIN_SRC python
+
+class BankAccount:
+    def __init__(self, balance: int):
+        self.balance = balance
+
+    def deposit(self, amount: int):
+        assert amount > 0
+        self.balance += amount
+#+END_SRC
