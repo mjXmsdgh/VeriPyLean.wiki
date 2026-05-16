@@ -9,7 +9,7 @@ def compound_interest(principal: float, rate: float, time: int) -> float:
 #+END_SRC
 
 
-* 段階的所得税の計算（条件分岐の網羅）
+* 段階的所得税の計算（条件分岐の網羅）→ 終了
 複数の if-elif-else を含むロジックです。Leanの if ... then ... else ... への正確なネスト変換をテストします。
 
 #+BEGIN_SRC python
