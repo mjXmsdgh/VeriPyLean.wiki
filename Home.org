@@ -41,7 +41,7 @@ def loan_balance(principal: float, monthly_payment: float, rate: float, months: 
 #+END_SRC
 
 
-* 安全性のチェックと検証（Assert文）
+* 安全性のチェックと検証（Assert文）→ 終了
 金融計算において「利率がマイナスにならない」「期間が0以上」といった前提条件を検証する例です。
 
 
